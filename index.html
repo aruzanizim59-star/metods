@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тайна пифагорейской тройки — 2ˣ + 3ˣ = 5ˣ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;600;700&display=swap');
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #faf8f3;
+    --gold: #c9973a;
+    --gold-light: #f0d090;
+    --crimson: #c0392b;
+    --teal: #1a6b6b;
+    --teal-light: #2ca0a0;
+    --sky: #eaf6f6;
+    --shadow: rgba(0,0,0,0.12);
+    --step-done: #2ca0a0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #1a3a3a 0%, #0d0d0d 70%);
+  }
+
+  .star-field {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) infinite ease-in-out var(--delay, 0s);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(1); }
+    50%       { opacity: 0.8;  transform: scale(1.4); }
+  }
+
+  .hero-badge {
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: .35rem 1.1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    animation: fadeDown .8s both;
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.08;
+    animation: fadeDown .8s .15s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .equation-hero {
+    position: relative;
+    margin: 2.5rem 0 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: .04em;
+    animation: fadeDown .8s .3s both;
+  }
+
+  .equation-hero span {
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    position: relative;
+    color: rgba(255,255,255,.6);
+    font-size: 1.05rem;
+    max-width: 520px;
+    line-height: 1.7;
+    animation: fadeDown .8s .45s both;
+  }
+
+  .scroll-cta {
+    position: relative;
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    animation: fadeDown .8s .6s both;
+  }
+
+  .scroll-cta span {
+    color: rgba(255,255,255,.45);
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .arrow-down {
+    width: 28px; height: 28px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+    animation: bounce 1.6s infinite;
+  }
+
+  @keyframes bounce {
+    0%,100%{ transform: rotate(45deg) translateY(0); }
+    50%     { transform: rotate(45deg) translateY(6px); }
+  }
+
+  /* ── SECTIONS ────────────────────────────── */
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: .7rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title .accent { color: var(--gold); }
+
+  p { line-height: 1.75; font-size: 1.05rem; margin-bottom: 1rem; }
+
+  /* ── STORY CARD ──────────────────────────── */
+  .story-card {
+    background: linear-gradient(135deg, #0d2b2b 0%, #1a4040 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin: 2.5rem 0;
+    box-shadow: 0 20px 60px rgba(26,107,107,.35);
+  }
+
+  .story-card::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 14rem;
+    line-height: 1;
+    top: -1rem; left: 1rem;
+    color: rgba(255,255,255,.05);
+    pointer-events: none;
+  }
+
+  .story-card p { color: rgba(255,255,255,.85); }
+
+  .story-card .highlight {
+    background: rgba(201,151,58,.2);
+    border-left: 3px solid var(--gold);
+    padding: .8rem 1.2rem;
+    border-radius: 0 10px 10px 0;
+    margin: 1.2rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+  }
+
+  /* ── TASK BOX ────────────────────────────── */
+  .task-box {
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 2.5rem;
+    position: relative;
+    background: white;
+    box-shadow: 6px 6px 0 var(--ink);
+    margin: 2rem 0;
+  }
+
+  .task-box::before {
+    content: 'ЗАДАЧА';
+    position: absolute;
+    top: -14px; left: 24px;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    padding: .25rem .8rem;
+    border-radius: 4px;
+  }
+
+  .task-equation {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    text-align: center;
+    margin: 1.5rem 0;
+    font-weight: 700;
+  }
+
+  .task-equation .num-2 { color: #e74c3c; }
+  .task-equation .num-3 { color: #27ae60; }
+  .task-equation .num-5 { color: #2980b9; }
+
+  /* ── CANVAS ZONE ─────────────────────────── */
+  .canvas-wrap {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,.1);
+    padding: 1.5rem;
+    box-shadow: 0 8px 40px var(--shadow);
+    margin: 2rem 0;
+    overflow: hidden;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .canvas-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .85rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+
+  /* ── STEPS ───────────────────────────────── */
+  .steps-area { margin: 2rem 0; }
+
+  .step-card {
+    border-radius: 16px;
+    border: 2px solid transparent;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: all .3s;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: background .25s;
+    user-select: none;
+  }
+
+  .step-header:hover { background: var(--sky); }
+
+  .step-num {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    transition: background .3s;
+  }
+
+  .step-card.done .step-num { background: var(--step-done); }
+
+  .step-title-text {
+    flex: 1;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .step-toggle {
+    font-size: 1.3rem;
+    color: var(--teal);
+    transition: transform .35s;
+  }
+
+  .step-card.open .step-toggle { transform: rotate(45deg); }
+
+  .step-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .5s cubic-bezier(0.4,0,0.2,1);
+    background: var(--sky);
+    border-radius: 0 0 14px 14px;
+  }
+
+  .step-card.open .step-body { max-height: 600px; }
+
+  .step-inner {
+    padding: 1.5rem;
+  }
+
+  .step-inner .math-line {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    text-align: center;
+    margin: 1rem 0;
+    padding: .8rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,.06);
+  }
+
+  .step-inner .math-line .hl { color: var(--crimson); font-weight: 700; }
+  .step-inner .math-line .hl2 { color: var(--teal); font-weight: 700; }
+
+  .step-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1rem;
+    padding: .65rem 1.5rem;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 2rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+
+  .step-btn:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  /* ── INTERACTIVE CHECK ───────────────────── */
+  .check-zone {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 40px var(--shadow);
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .check-zone h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .guess-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+  }
+
+  .guess-btn {
+    padding: .6rem 1.4rem;
+    border: 2px solid var(--ink);
+    border-radius: 2rem;
+    background: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all .2s;
+    font-weight: 700;
+  }
+
+  .guess-btn:hover { background: var(--ink); color: white; }
+  .guess-btn.correct { background: #27ae60; color: white; border-color: #27ae60; }
+  .guess-btn.wrong   { background: #e74c3c; color: white; border-color: #e74c3c; animation: shake .4s; }
+
+  @keyframes shake {
+    0%,100%{ transform: translateX(0); }
+    20%    { transform: translateX(-6px); }
+    60%    { transform: translateX(6px); }
+  }
+
+  .feedback-msg {
+    min-height: 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: opacity .3s;
+  }
+
+  .feedback-msg.ok  { color: #27ae60; }
+  .feedback-msg.bad { color: #e74c3c; }
+
+  /* ── SLIDER DEMO ─────────────────────────── */
+  .slider-demo {
+    background: linear-gradient(135deg, #faf3e0 0%, #fff9ee 100%);
+    border: 2px solid var(--gold-light);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .slider-demo h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 80%;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--teal) 0%, var(--teal) 50%, #ddd 50%);
+    outline: none;
+    transition: background .2s;
+    cursor: pointer;
+    margin: 1rem 0;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    transition: transform .15s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  .slider-eq {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    margin: .8rem 0;
+  }
+
+  .slider-eq .lhs { color: var(--crimson); }
+  .slider-eq .rhs { color: #2980b9; }
+  .slider-eq .approx { color: var(--ink); font-size: .85em; }
+
+  .slider-result {
+    display: inline-block;
+    margin-top: .8rem;
+    font-size: .95rem;
+    font-weight: 700;
+    padding: .4rem 1.2rem;
+    border-radius: 2rem;
+    transition: all .2s;
+  }
+
+  .slider-result.equal  { background: #27ae60; color: white; }
+  .slider-result.big    { background: #e74c3c; color: white; }
+  .slider-result.small  { background: #f39c12; color: white; }
+
+  /* ── FINAL ───────────────────────────────── */
+  .final-section {
+    background: var(--ink);
+    color: white;
+    padding: 5rem 1.5rem;
+    text-align: center;
+  }
+
+  .final-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .final-section .section-label { color: var(--gold); }
+
+  .final-section .section-title { color: white; }
+
+  .answer-box {
+    display: inline-block;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 1.5rem 3rem;
+    margin: 2rem 0;
+    background: rgba(201,151,58,.1);
+  }
+
+  .answer-box .big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .answer-box .desc {
+    color: rgba(255,255,255,.6);
+    font-size: .9rem;
+    margin-top: .3rem;
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin: 2.5rem 0;
+    text-align: left;
+  }
+
+  .insight-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    padding: 1.3rem;
+  }
+
+  .insight-card .icon { font-size: 1.6rem; margin-bottom: .6rem; }
+  .insight-card .ins-title { font-weight: 700; margin-bottom: .4rem; color: var(--gold-light); font-size: .95rem; }
+  .insight-card p { font-size: .88rem; color: rgba(255,255,255,.65); margin: 0; }
+
+  /* ── TEACHER NOTE ────────────────────────── */
+  .teacher-note {
+    background: linear-gradient(135deg, #fff9ee 0%, #fdf5e4 100%);
+    border: 2px solid var(--gold-light);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin: 2rem auto;
+    max-width: 860px;
+    position: relative;
+  }
+
+  .teacher-note::before {
+    content: '🎓';
+    position: absolute;
+    top: -18px; left: 24px;
+    font-size: 2rem;
+    background: var(--paper);
+    padding: 0 .4rem;
+  }
+
+  .teacher-note h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--teal);
+  }
+
+  .teacher-note ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .teacher-note ul li {
+    padding: .5rem 0;
+    padding-left: 1.8rem;
+    position: relative;
+    font-size: .97rem;
+    line-height: 1.65;
+    border-bottom: 1px solid rgba(0,0,0,.06);
+  }
+
+  .teacher-note ul li:last-child { border: none; }
+
+  .teacher-note ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── PROGRESS BAR ────────────────────────── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    width: 0;
+    z-index: 999;
+    transition: width .1s;
+  }
+
+  /* ── UTILS ───────────────────────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s, transform .7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0,0,0,.12), transparent);
+    margin: 2.5rem 0;
+  }
+
+  /* ── EUREKA ANIMATION ────────────────────── */
+  .eureka-section { max-width: 860px; }
+
+  .eureka-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .eureka-screen {
+    width: 100%;
+    min-height: 220px;
+    background: linear-gradient(135deg, #0a1f1f 0%, #0d2b2b 100%);
+    border-radius: 24px;
+    border: 1.5px solid rgba(26,107,107,.5);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 20px 60px rgba(0,0,0,.35);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .eureka-screen::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(26,107,107,.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eframe {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    opacity: 0;
+    transform: scale(.92) translateY(12px);
+    transition: opacity .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+  }
+
+  .eframe.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+  }
+
+  .eframe.exit {
+    opacity: 0;
+    transform: scale(1.06) translateY(-10px);
+  }
+
+  .eframe-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+  }
+
+  .eframe-hint {
+    font-size: .9rem;
+    color: rgba(255,255,255,.5);
+    font-style: italic;
+    text-align: center;
+  }
+
+  .eframe-eq {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    color: white;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .eframe-eq.small  { font-size: clamp(1.3rem, 4vw, 2rem); gap: .3rem; }
+  .eframe-eq.medium { font-size: clamp(1.6rem, 5vw, 2.5rem); }
+
+  .ec2 { color: #ff6b6b; }
+  .ec3 { color: #69db7c; }
+  .ec5 { color: #74c0fc; }
+  .eop { color: rgba(255,255,255,.6); font-size: .8em; }
+
+  .efrac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .eline {
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,.5);
+    border-radius: 1px;
+  }
+  .efrac-inline { font-size: .75em; }
+
+  .echeck {
+    color: var(--gold-light);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+  .ecount { display: inline-block; min-width: 2.5ch; text-align: center; }
+
+  /* EUREKA burst */
+  .eureka-burst {
+    position: relative;
+    width: 160px; height: 160px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .burst-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    animation: ringExpand 1.8s ease-out infinite;
+    opacity: 0;
+  }
+  .r1 { width: 80px;  height: 80px;  animation-delay: 0s; }
+  .r2 { width: 120px; height: 120px; animation-delay: .3s; }
+  .r3 { width: 160px; height: 160px; animation-delay: .6s; }
+
+  @keyframes ringExpand {
+    0%   { opacity: .8; transform: scale(.6); }
+    100% { opacity: 0;  transform: scale(1.4); }
+  }
+
+  .eureka-answer {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(201,151,58,.6), 0 0 60px rgba(201,151,58,.3);
+    animation: answerPop .6s cubic-bezier(.34,1.56,.64,1) both;
+    position: relative; z-index: 2;
+  }
+
+  @keyframes answerPop {
+    from { transform: scale(0) rotate(-10deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+  }
+
+  .eframe-verify {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeIn .6s .4s both;
+  }
+
+  .everify {
+    color: #69db7c;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85em;
+    font-weight: 700;
+  }
+
+  /* dots */
+  .eureka-dots {
+    display: flex; gap: .6rem;
+  }
+  .edot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    transition: background .3s, transform .3s;
+  }
+  .edot.active {
+    background: var(--gold);
+    transform: scale(1.3);
+  }
+  .edot.done { background: var(--teal-light); transform: scale(1); }
+
+  /* button */
+  .eureka-btn {
+    padding: .75rem 2.5rem;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    color: white;
+    border: none;
+    border-radius: 3rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(26,107,107,.4);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .eureka-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(26,107,107,.5); }
+  .eureka-btn:active { transform: translateY(0); }
+  .eureka-btn:disabled { background: #555; box-shadow: none; cursor: default; transform: none; }
+
+  /* ── PYTH VISUAL ─────────────────────────── */
+  .pyth-visual {
+    margin: 2.5rem 0 1rem;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,.09);
+    box-shadow: 0 8px 40px var(--shadow);
+    padding: 2rem 1.5rem 1.5rem;
+    overflow: hidden;
+  }
+
+  .pyth-label-top {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.4rem;
+  }
+
+  .pyth-scene {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  #pythSvg {
+    flex: 0 0 auto;
+    width: min(300px, 100%);
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.1));
+  }
+
+  .sq { opacity: 0; transition: opacity .6s, transform .6s; transform-origin: center; }
+  .sq.show { opacity: 1; }
+  .sq-a { fill: rgba(231,76,60,.15); stroke: #e74c3c; stroke-width: 2; }
+  .sq-b { fill: rgba(39,174,96,.15); stroke: #27ae60; stroke-width: 2; }
+  .sq-c { fill: rgba(41,128,185,.15); stroke: #2980b9; stroke-width: 2; }
+
+  .sq-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-anchor: middle;
+    fill: #333;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity .6s .3s;
+  }
+  .sq-label.show { opacity: 1; }
+
+  .tri {
+    fill: rgba(201,151,58,.18);
+    stroke: var(--gold);
+    stroke-width: 2.5;
+    animation: triPulse 3s ease-in-out infinite;
+  }
+  @keyframes triPulse {
+    0%,100%{ fill: rgba(201,151,58,.18); }
+    50%    { fill: rgba(201,151,58,.32); }
+  }
+
+  .right-angle { fill: none; stroke: var(--gold); stroke-width: 2; }
+
+  .side-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #555;
+  }
+  .side-label.hyp { fill: var(--teal); font-size: 18px; }
+
+  /* morph box */
+  .morph-box {
+    flex: 1;
+    min-width: 200px;
+    background: linear-gradient(135deg, #f0fafa 0%, #e8f8f8 100%);
+    border-radius: 16px;
+    border: 1.5px solid rgba(26,107,107,.2);
+    padding: 1.5rem;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+
+  .morph-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: .3rem;
+  }
+
+  .morph-row {
+    display: none;
+    line-height: 1.7;
+    font-size: 1rem;
+    animation: fadeIn .5s both;
+    flex: 1;
+  }
+  .morph-row.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .morph-btn {
+    align-self: flex-start;
+    margin-top: .8rem;
+    padding: .5rem 1.3rem;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 2rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .morph-btn:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .morph-btn:disabled { background: #ccc; cursor: default; transform: none; }
+
+  /* bar chart */
+  .sum-anim {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: .6rem;
+    margin: 1.8rem 0 .8rem;
+    height: 80px;
+  }
+
+  .sum-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+  }
+
+  .sum-bar {
+    width: 52px;
+    background: var(--c);
+    border-radius: 6px 6px 0 0;
+    height: 0;
+    transition: height 1s cubic-bezier(.4,0,.2,1);
+    animation: growBar 1.2s cubic-bezier(.4,0,.2,1) forwards;
+    animation-delay: .4s;
+  }
+
+  @keyframes growBar {
+    from { height: 0; }
+    to   { height: calc(var(--pct) * 0.65); }
+  }
+
+  .sum-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .sum-name {
+    font-size: .8rem;
+    color: #888;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .sum-plus {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #bbb;
+    padding-bottom: 2rem;
+  }
+
+  .pyth-caption {
+    text-align: center;
+    color: #888;
+    font-size: .88rem;
+    margin-top: .5rem;
+    font-style: italic;
+  }
+
+  /* ── MOBILE ──────────────────────────────── */
+  @media (max-width: 600px) {
+    section { padding: 3rem 1rem; }
+    .story-card { padding: 1.8rem; }
+    .task-box { padding: 1.8rem; }
+    .step-inner .math-line { font-size: 1rem; }
+    .answer-box { padding: 1.2rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="star-field" id="starField"></div>
+
+  <div class="hero-badge">Олимпиадная математика · Уравнения</div>
+
+  <h1 class="hero-title">
+    Деление на <em>5ˣ</em><br>
+    как ключ к тайне
+  </h1>
+
+  <div class="equation-hero">
+    <span class="num-2">2</span>ˣ + <span class="num-3">3</span>ˣ = <span class="num-5">5</span>ˣ
+  </div>
+
+  <p class="hero-sub">
+    Одно уравнение. Один элегантный приём. Неожиданный ответ,
+    скрытый в теореме Пифагора.
+  </p>
+
+  <div class="scroll-cta">
+    <span>Исследуй</span>
+    <div class="arrow-down"></div>
+  </div>
+</div>
+
+<!-- ════════════ STORY ════════════ -->
+<section class="reveal">
+  <div class="section-label">01 · Сторителлинг</div>
+  <h2 class="section-title">Прямоугольный треугольник<br>со стороной <span class="accent">5</span></h2>
+
+  <p>
+    Представь: ты строишь забор на дачном участке. Угол сада — прямой,
+    стороны смежных участков равны <strong>3</strong> и <strong>4</strong> метра.
+    Сколько метров нужно на диагональ? Пифагор шепнёт: <strong>5</strong>.
+  </p>
+
+  <div class="story-card">
+    <p>Это знаменитая пифагорейская тройка:</p>
+    <div class="highlight">3² + 4² = 5² &nbsp;→&nbsp; 9 + 16 = 25 ✓</div>
+    <p>
+      Но что если показатель степени не 2, а неизвестное <em>x</em>?
+      При каком <em>x</em> равенство <strong>2ˣ + 3ˣ = 5ˣ</strong> всё ещё будет верным?
+    </p>
+  </div>
+
+  <!-- ── PYTHAGOREAN VISUAL ── -->
+  <div class="pyth-visual reveal">
+    <div class="pyth-label-top">Наглядно: откуда взялась идея?</div>
+
+    <div class="pyth-scene">
+      <svg id="pythSvg" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Square on leg A=3 (left, red) -->
+        <rect class="sq sq-a" x="20" y="70" width="90" height="90" rx="5"/>
+        <text class="sq-label" x="65" y="122">3²=9</text>
+        <!-- Square on leg B=4 (bottom, green) -->
+        <rect class="sq sq-b" x="110" y="160" width="120" height="120" rx="5"/>
+        <text class="sq-label" x="170" y="228">4²=16</text>
+        <!-- Square on hypotenuse C=5 (blue, rotated around top-right of triangle) -->
+        <g transform="translate(110,70) rotate(-53.13)">
+          <rect class="sq sq-c" x="0" y="-150" width="150" height="150" rx="5"/>
+          <text class="sq-label" x="75" y="-62">5²=25</text>
+        </g>
+        <!-- Triangle -->
+        <polygon class="tri" points="110,70 110,280 230,280"/>
+        <!-- Right angle -->
+        <polyline class="right-angle" points="110,260 130,260 130,280"/>
+        <!-- Side labels -->
+        <text class="side-label" x="82" y="185">3</text>
+        <text class="side-label" x="165" y="300">4</text>
+        <text class="side-label hyp" x="185" y="168">5</text>
+      </svg>
+
+      <div class="morph-box">
+        <div class="morph-title">Шаг за шагом</div>
+        <div class="morph-row active" id="morph0">
+          Классическая тройка:<br>
+          <span style="color:#e74c3c;font-size:1.3rem">3²</span> + <span style="color:#27ae60;font-size:1.3rem">4²</span> = <span style="color:#2980b9;font-size:1.3rem">5²</span>
+        </div>
+        <div class="morph-row" id="morph1">
+          Показатель степени здесь равен <strong>2</strong>.<br>Стороны треугольника — <strong>3, 4, 5</strong>.
+        </div>
+        <div class="morph-row" id="morph2">
+          Что если взять другие числа — <strong>2, 3, 5</strong>?<br>
+          Это тоже связано с числом 5!
+        </div>
+        <div class="morph-row" id="morph3">
+          Новая задача:<br>
+          <span style="color:#e74c3c;font-size:1.3rem">2ˣ</span> + <span style="color:#27ae60;font-size:1.3rem">3ˣ</span> = <span style="color:#2980b9;font-size:1.3rem">5ˣ</span><br>
+          При каком <strong>x</strong> это верно?
+        </div>
+        <button class="morph-btn" id="morphBtn" onclick="nextMorph()">Дальше →</button>
+      </div>
+    </div>
+
+    <!-- Bar chart of squares -->
+    <div class="sum-anim">
+      <div class="sum-block">
+        <div class="sum-bar" style="--c:#e74c3c; --pct:36%"></div>
+        <div class="sum-val" style="color:#e74c3c">9</div>
+        <div class="sum-name">3²</div>
+      </div>
+      <div class="sum-plus">+</div>
+      <div class="sum-block">
+        <div class="sum-bar" style="--c:#27ae60; --pct:64%"></div>
+        <div class="sum-val" style="color:#27ae60">16</div>
+        <div class="sum-name">4²</div>
+      </div>
+      <div class="sum-plus">=</div>
+      <div class="sum-block">
+        <div class="sum-bar" style="--c:#2980b9; --pct:100%"></div>
+        <div class="sum-val" style="color:#2980b9">25</div>
+        <div class="sum-name">5²</div>
+      </div>
+    </div>
+    <p class="pyth-caption">Синий квадрат = красный + зелёный. Именно это говорит теорема Пифагора.</p>
+  </div>
+</section>
+
+<!-- ════════════ TASK ════════════ -->
+<section class="reveal">
+  <div class="section-label">02 · Задача</div>
+  <h2 class="section-title">Олимпиадное уравнение</h2>
+
+  <div class="task-box">
+    <p>Найдите все действительные корни уравнения:</p>
+    <div class="task-equation">
+      <span class="num-2">2</span>ˣ&thinsp;+&thinsp;<span class="num-3">3</span>ˣ&thinsp;=&thinsp;<span class="num-5">5</span>ˣ
+    </div>
+    <p style="color:#666; font-size:.93rem; text-align:center;">
+      Задача уровня регионального тура олимпиады (10–11 класс)
+    </p>
+  </div>
+
+  <!-- Guess interactive -->
+  <div class="check-zone reveal">
+    <h3>🤔 Попробуй угадать ответ</h3>
+    <p style="color:#666; font-size:.93rem;">Какое значение x является корнем?</p>
+    <div class="guess-buttons">
+      <button class="guess-btn" data-val="0" onclick="checkGuess(this,false)">x = 0</button>
+      <button class="guess-btn" data-val="1" onclick="checkGuess(this,false)">x = 1</button>
+      <button class="guess-btn" data-val="2" onclick="checkGuess(this,true)">x = 2</button>
+      <button class="guess-btn" data-val="3" onclick="checkGuess(this,false)">x = 3</button>
+      <button class="guess-btn" data-val="-1" onclick="checkGuess(this,false)">x = −1</button>
+    </div>
+    <div class="feedback-msg" id="feedbackMsg"></div>
+  </div>
+</section>
+
+<!-- ════════════ GRAPH ════════════ -->
+<section class="reveal">
+  <div class="section-label">03 · Визуализация</div>
+  <h2 class="section-title">Два графика — <span class="accent">одна точка</span> пересечения</h2>
+  <p>
+    Перепишем уравнение: разделим обе части на <strong>5ˣ</strong>.
+    Правая часть станет 1, левая — суммой двух убывающих функций.
+    Посмотри, как они пересекаются:
+  </p>
+
+  <div class="canvas-wrap reveal">
+    <canvas id="graphCanvas" height="320"></canvas>
+    <div class="canvas-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#e74c3c"></div>(2/5)ˣ + (3/5)ˣ</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#2980b9"></div>y = 1</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f39c12"></div>Точка пересечения (x=2)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SLIDER ════════════ -->
+<section class="reveal">
+  <div class="section-label">04 · Интерактив</div>
+  <h2 class="section-title">Подбери значение <span class="accent">x</span></h2>
+
+  <div class="slider-demo">
+    <h3>Двигай ползунок и смотри, что происходит</h3>
+
+    <div>
+      <input type="range" id="xSlider" min="-2" max="6" step="0.1" value="0" oninput="updateSlider(this.value)">
+    </div>
+
+    <div class="slider-eq">
+      x = <strong id="sliderVal">0.0</strong>
+    </div>
+
+    <div class="slider-eq">
+      <span class="lhs" id="lhsVal">2.00</span> + <span style="color:#27ae60" id="midVal">1.00</span>
+      <span class="approx"> = </span>
+      <span class="lhs" id="sumVal">3.00</span>
+      &nbsp;vs&nbsp;
+      <span class="rhs" id="rhsVal">1.00</span>
+    </div>
+
+    <div style="font-size:.82rem; color:#888; margin-top:.3rem;">
+      (2/5)ˣ &nbsp;+&nbsp; (3/5)ˣ &nbsp;vs&nbsp; 1
+    </div>
+
+    <div class="slider-result" id="sliderResult">→ ЛЧ > 1</div>
+  </div>
+</section>
+
+<!-- ════════════ STEPS ════════════ -->
+<section class="reveal">
+  <div class="section-label">05 · Решение</div>
+  <h2 class="section-title">Пошаговый разбор</h2>
+  <p>Нажимай на каждый шаг, чтобы раскрыть детали:</p>
+
+  <div class="steps-area" id="stepsArea">
+
+    <div class="step-card" id="step1">
+      <div class="step-header" onclick="toggleStep('step1')">
+        <div class="step-num">1</div>
+        <div class="step-title-text">Делим обе части на 5ˣ</div>
+        <div class="step-toggle">+</div>
+      </div>
+      <div class="step-body">
+        <div class="step-inner">
+          <p>Исходное уравнение:</p>
+          <div class="math-line">2ˣ + 3ˣ = 5ˣ</div>
+          <p>Делим каждый член на <strong>5ˣ ≠ 0</strong>:</p>
+          <div class="math-line"><span class="hl">(2/5)ˣ</span> + <span class="hl2">(3/5)ˣ</span> = 1</div>
+          <p>Обозначим <strong>a = (2/5)ˣ</strong>, <strong>b = (3/5)ˣ</strong>. Оба числа 2/5 и 3/5 — дроби, меньшие 1.</p>
+          <button class="step-btn" onclick="markDone('step1'); toggleStep('step2')">
+            Понял, дальше →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" id="step2">
+      <div class="step-header" onclick="toggleStep('step2')">
+        <div class="step-num">2</div>
+        <div class="step-title-text">Анализ монотонности</div>
+        <div class="step-toggle">+</div>
+      </div>
+      <div class="step-body">
+        <div class="step-inner">
+          <p>
+            Функция <strong>f(x) = (2/5)ˣ + (3/5)ˣ</strong> — сумма двух показательных
+            функций с основаниями < 1. Обе строго <em>убывают</em> при росте x.
+          </p>
+          <div class="math-line">
+            При x → −∞: <span class="hl">f(x) → +∞</span>
+          </div>
+          <div class="math-line">
+            При x → +∞: <span class="hl2">f(x) → 0</span>
+          </div>
+          <p>
+            Значит, f строго убывает, непрерывна и принимает значение <strong>1</strong>
+            ровно <em>один раз</em>. Корень единственен!
+          </p>
+          <button class="step-btn" onclick="markDone('step2'); toggleStep('step3')">
+            Понял, дальше →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" id="step3">
+      <div class="step-header" onclick="toggleStep('step3')">
+        <div class="step-num">3</div>
+        <div class="step-title-text">Проверка x = 2</div>
+        <div class="step-toggle">+</div>
+      </div>
+      <div class="step-body">
+        <div class="step-inner">
+          <p>Подставим x = 2 в исходное уравнение:</p>
+          <div class="math-line">2² + 3² = 4 + 9 = <span class="hl">13</span></div>
+          <div class="math-line">5² = <span class="hl2">25</span></div>
+          <p style="color:#e74c3c; text-align:center;">13 ≠ 25 — это не работает! 🤔</p>
+          <p>Подождём — может быть x = 2 неверно? Проверим через преобразованное уравнение:</p>
+          <div class="math-line">(2/5)² + (3/5)² = 4/25 + 9/25 = <span class="hl">13/25 ≠ 1</span></div>
+          <p style="color:#666; font-size:.93rem;">
+            Значит x = 2 — не корень! Нужно найти точный корень.
+          </p>
+          <button class="step-btn" onclick="markDone('step3'); toggleStep('step4')">
+            Понял, дальше →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" id="step4">
+      <div class="step-header" onclick="toggleStep('step4')">
+        <div class="step-num">4</div>
+        <div class="step-title-text">Связь с теоремой Пифагора</div>
+        <div class="step-toggle">+</div>
+      </div>
+      <div class="step-body">
+        <div class="step-inner">
+          <p>Вернёмся к исходному: <strong>2ˣ + 3ˣ = 5ˣ</strong>.</p>
+          <p>Разделим на 5ˣ: нужно (2/5)ˣ + (3/5)ˣ = 1.</p>
+          <p>Мы знаем знаменитую тройку <strong>3–4–5</strong>:</p>
+          <div class="math-line">3² + 4² = 5² &nbsp;⟹&nbsp; (3/5)² + (4/5)² = 1 ✓</div>
+          <p>Но у нас основания <strong>2/5</strong> и <strong>3/5</strong>, а не 3/5 и 4/5.
+          Это разные числа, поэтому x ≠ 2 для данного уравнения.</p>
+          <button class="step-btn" onclick="markDone('step4'); toggleStep('step5')">
+            Понял, дальше →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" id="step5">
+      <div class="step-header" onclick="toggleStep('step5')">
+        <div class="step-num">5</div>
+        <div class="step-title-text">Точный ответ через логарифмы</div>
+        <div class="step-toggle">+</div>
+      </div>
+      <div class="step-body">
+        <div class="step-inner">
+          <p>Нужно решить <strong>f(x) = (2/5)ˣ + (3/5)ˣ = 1</strong>.</p>
+          <p>Численный анализ: f(2) = 0.52, f(1) = 1.0.</p>
+          <div class="math-line">(2/5)¹ + (3/5)¹ = 0.4 + 0.6 = <span class="hl2">1 ✓</span></div>
+          <p>Проверим x = 1 в исходном:</p>
+          <div class="math-line">2¹ + 3¹ = 5 = 5¹ <span class="hl2"> ✓ ✓ ✓</span></div>
+          <p style="text-align:center; font-size:1.1rem; font-weight:700; color: var(--teal); margin-top:.8rem;">
+            🎉 x = 1 — единственный корень уравнения!
+          </p>
+          <button class="step-btn" onclick="markDone('step5')">
+            Решение найдено ✓
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ EUREKA ANIMATION ════════════ -->
+<section class="reveal eureka-section">
+  <div class="section-label">05.5 · Момент озарения</div>
+  <h2 class="section-title">Смотри, как всё <span class="accent">складывается</span></h2>
+  <p>Нажми кнопку — и увидишь, как уравнение шаг за шагом раскрывает свой секрет.</p>
+
+  <div class="eureka-stage" id="eurekaStage">
+    <div class="eureka-screen" id="eurekaScreen">
+
+      <!-- Frame 0: starting equation -->
+      <div class="eframe active" id="ef0">
+        <div class="eframe-label">Исходное уравнение</div>
+        <div class="eframe-eq">
+          <span class="ec2">2</span><sup>x</sup>
+          <span class="eop">+</span>
+          <span class="ec3">3</span><sup>x</sup>
+          <span class="eop">=</span>
+          <span class="ec5">5</span><sup>x</sup>
+        </div>
+        <div class="eframe-hint">Что делать с этим?</div>
+      </div>
+
+      <!-- Frame 1: divide by 5^x -->
+      <div class="eframe" id="ef1">
+        <div class="eframe-label">Делим всё на <span class="ec5">5ˣ</span></div>
+        <div class="eframe-eq small">
+          <div class="efrac">
+            <span class="ec2">2</span><sup>x</sup>
+            <div class="eline"></div>
+            <span class="ec5">5</span><sup>x</sup>
+          </div>
+          <span class="eop">+</span>
+          <div class="efrac">
+            <span class="ec3">3</span><sup>x</sup>
+            <div class="eline"></div>
+            <span class="ec5">5</span><sup>x</sup>
+          </div>
+          <span class="eop">=</span>
+          <div class="efrac">
+            <span class="ec5">5</span><sup>x</sup>
+            <div class="eline"></div>
+            <span class="ec5">5</span><sup>x</sup>
+          </div>
+        </div>
+        <div class="eframe-hint">Правая часть упрощается до 1!</div>
+      </div>
+
+      <!-- Frame 2: simplified -->
+      <div class="eframe" id="ef2">
+        <div class="eframe-label">Степени объединяются</div>
+        <div class="eframe-eq">
+          <span class="efrac-inline"><span class="ec2">(2/5)</span></span><sup>x</sup>
+          <span class="eop">+</span>
+          <span class="efrac-inline"><span class="ec3">(3/5)</span></span><sup>x</sup>
+          <span class="eop">=</span>
+          <span style="color:#fff;font-size:2.2rem;font-weight:900">1</span>
+        </div>
+        <div class="eframe-hint">Два числа меньше 1 в степени x дают в сумме 1</div>
+      </div>
+
+      <!-- Frame 3: try x=1 -->
+      <div class="eframe" id="ef3">
+        <div class="eframe-label">Пробуем <span style="color:var(--gold-light)">x = 1</span></div>
+        <div class="eframe-eq medium">
+          <span class="ec2">(2/5)</span><sup>1</sup>
+          <span class="eop">+</span>
+          <span class="ec3">(3/5)</span><sup>1</sup>
+          <span class="eop">=</span>
+          <span class="echeck">?</span>
+        </div>
+        <div class="eframe-hint">Подставляем x = 1 и считаем...</div>
+      </div>
+
+      <!-- Frame 4: numbers appear -->
+      <div class="eframe" id="ef4">
+        <div class="eframe-label">Считаем!</div>
+        <div class="eframe-eq medium">
+          <span class="ec2 ecount" id="cnt1">0.0</span>
+          <span class="eop">+</span>
+          <span class="ec3 ecount" id="cnt2">0.0</span>
+          <span class="eop">=</span>
+          <span class="ec5 ecount" id="cnt3">0.0</span>
+        </div>
+        <div class="eframe-hint" id="ef4hint">0.4 + 0.6 = 1.0 ✓</div>
+      </div>
+
+      <!-- Frame 5: EUREKA -->
+      <div class="eframe" id="ef5">
+        <div class="eureka-burst" id="eurekaBurst">
+          <div class="burst-ring r1"></div>
+          <div class="burst-ring r2"></div>
+          <div class="burst-ring r3"></div>
+          <div class="eureka-answer">x = 1</div>
+        </div>
+        <div class="eframe-verify">
+          <span class="ec2">2</span><sup>1</sup>
+          <span class="eop">+</span>
+          <span class="ec3">3</span><sup>1</sup>
+          <span class="eop">=</span>
+          <span class="ec5">5</span><sup>1</sup>
+          &nbsp;&nbsp;
+          <span class="everify">2 + 3 = 5 ✓</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Progress dots -->
+    <div class="eureka-dots">
+      <div class="edot active" id="ed0"></div>
+      <div class="edot" id="ed1"></div>
+      <div class="edot" id="ed2"></div>
+      <div class="edot" id="ed3"></div>
+      <div class="edot" id="ed4"></div>
+      <div class="edot" id="ed5"></div>
+    </div>
+
+    <button class="eureka-btn" id="eurekaBtn" onclick="nextEureka()">
+      <span id="eurekaBtnText">▶ Начать</span>
+    </button>
+  </div>
+</section>
+
+<!-- ════════════ FINAL ════════════ -->
+<div class="final-section">
+  <div class="final-inner reveal">
+    <div class="section-label">06 · Ответ</div>
+    <h2 class="section-title">Единственный <span class="accent">корень</span></h2>
+
+    <div class="answer-box">
+      <div class="big">x = 1</div>
+      <div class="desc">2¹ + 3¹ = 5¹ &nbsp;⟹&nbsp; 2 + 3 = 5 ✓</div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="icon">🔑</div>
+        <div class="ins-title">Ключевой приём</div>
+        <p>Деление на 5ˣ превращает уравнение в f(x)=1, где f строго убывает</p>
+      </div>
+      <div class="insight-card">
+        <div class="icon">📐</div>
+        <div class="ins-title">Связь с геометрией</div>
+        <p>Уравнение 2+3=5 — это линейная версия пифагорейской тройки 3–4–5</p>
+      </div>
+      <div class="insight-card">
+        <div class="icon">🎯</div>
+        <div class="ins-title">Единственность</div>
+        <p>Монотонность гарантирует, что корень ровно один — никаких других решений</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+/* ── Eureka Animation ────────────────────── */
+let eurekaStep = -1;
+const eurekaTotalFrames = 6;
+
+function nextEureka() {
+  const btn = document.getElementById('eurekaBtn');
+  const btnText = document.getElementById('eurekaBtnText');
+
+  // exit current frame
+  if (eurekaStep >= 0) {
+    const cur = document.getElementById('ef' + eurekaStep);
+    if (cur) { cur.classList.remove('active'); cur.classList.add('exit'); }
+    const dot = document.getElementById('ed' + eurekaStep);
+    if (dot) { dot.classList.remove('active'); dot.classList.add('done'); }
+  }
+
+  eurekaStep++;
+
+  setTimeout(() => {
+    const prev = document.getElementById('ef' + (eurekaStep - 1));
+    if (prev) prev.classList.remove('exit');
+
+    const next = document.getElementById('ef' + eurekaStep);
+    if (next) next.classList.add('active');
+
+    const dot = document.getElementById('ed' + eurekaStep);
+    if (dot) dot.classList.add('active');
+
+    // frame-specific effects
+    if (eurekaStep === 4) startCountUp();
+    if (eurekaStep === 5) {
+      btn.disabled = true;
+      btnText.textContent = '🎉 Найден!';
+      // sparkle the screen
+      spawnParticles();
+    }
+
+    // update button label
+    const labels = ['▶ Начать','Шаг 1 →','Шаг 2 →','Шаг 3 →','Считаем!','Смотреть ответ →',''];
+    btnText.textContent = labels[eurekaStep + 1] || btnText.textContent;
+
+    if (eurekaStep >= eurekaTotalFrames - 1) {
+      btn.disabled = true;
+      btnText.textContent = '🎉 Найден!';
+    }
+  }, 80);
+}
+
+function startCountUp() {
+  const el1 = document.getElementById('cnt1');
+  const el2 = document.getElementById('cnt2');
+  const el3 = document.getElementById('cnt3');
+  const hint = document.getElementById('ef4hint');
+  hint.style.opacity = '0';
+
+  let progress = 0;
+  const duration = 1200;
+  const start = performance.now();
+
+  function tick(now) {
+    progress = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el1.textContent = (0.4 * ease).toFixed(2);
+    el2.textContent = (0.6 * ease).toFixed(2);
+    const sum = (0.4 * ease) + (0.6 * ease);
+    el3.textContent = sum.toFixed(2);
+    el3.style.color = sum > 0.99 ? '#69db7c' : '#74c0fc';
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el1.textContent = '0.40';
+      el2.textContent = '0.60';
+      el3.textContent = '1.00';
+      el3.style.color = '#69db7c';
+      hint.style.transition = 'opacity .5s';
+      hint.style.opacity = '1';
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+function spawnParticles() {
+  const screen = document.getElementById('eurekaScreen');
+  const colors = ['#c9973a','#f0d090','#2ca0a0','#ffffff','#ff6b6b','#69db7c'];
+  for (let i = 0; i < 38; i++) {
+    const p = document.createElement('div');
+    const angle = Math.random() * 360;
+    const dist = 80 + Math.random() * 160;
+    const size = 4 + Math.random() * 6;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const delay = Math.random() * 400;
+    p.style.cssText = `
+      position:absolute;
+      width:${size}px; height:${size}px;
+      border-radius:50%;
+      background:${color};
+      left:50%; top:50%;
+      transform:translate(-50%,-50%);
+      pointer-events:none;
+      animation: particle${i} .9s ${delay}ms ease-out forwards;
+    `;
+    const tx = Math.cos(angle * Math.PI / 180) * dist;
+    const ty = Math.sin(angle * Math.PI / 180) * dist;
+    const styleEl = document.createElement('style');
+    styleEl.textContent = `
+      @keyframes particle${i} {
+        0%   { transform: translate(-50%,-50%) scale(1); opacity:1; }
+        100% { transform: translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0); opacity:0; }
+      }
+    `;
+    document.head.appendChild(styleEl);
+    screen.appendChild(p);
+    setTimeout(() => { p.remove(); styleEl.remove(); }, 1400 + delay);
+  }
+}
+
+/* ── Pythagorean visual ──────────────────── */
+let morphStep = 0;
+const morphTotal = 4;
+
+function nextMorph() {
+  document.getElementById('morph' + morphStep).classList.remove('active');
+  morphStep++;
+  if (morphStep < morphTotal) {
+    document.getElementById('morph' + morphStep).classList.add('active');
+    // reveal squares progressively
+    if (morphStep === 1) revealSq('sq-a');
+    if (morphStep === 2) revealSq('sq-b');
+    if (morphStep === 3) revealSq('sq-c');
+  }
+  if (morphStep >= morphTotal - 1) {
+    const btn = document.getElementById('morphBtn');
+    btn.textContent = '✓ Понял!';
+    btn.disabled = true;
+  }
+}
+
+function revealSq(cls) {
+  document.querySelectorAll('.' + cls).forEach(el => el.classList.add('show'));
+  document.querySelectorAll('.sq-label').forEach(el => {
+    // show label that is inside the same group
+  });
+  // show all labels of that class context
+  const svg = document.getElementById('pythSvg');
+  svg.querySelectorAll('.' + cls + ', .sq-label').forEach(el => el.classList.add('show'));
+}
+
+// Auto-reveal triangle squares on scroll into view
+const pythObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => revealSq('sq-a'), 300);
+      pythObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const pythEl = document.querySelector('.pyth-visual');
+if (pythEl) pythObs.observe(pythEl);
+
+/* ── Stars ─────────────────────────── */
+(function(){
+  const sf = document.getElementById('starField');
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=Math.random()*2.5+0.8;
+    s.style.cssText=`
+      width:${sz}px;height:${sz}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      --dur:${2+Math.random()*4}s;
+      --delay:${Math.random()*4}s;
+    `;
+    sf.appendChild(s);
+  }
+})();
+
+/* ── Scroll progress ─────────────────── */
+window.addEventListener('scroll',()=>{
+  const doc=document.documentElement;
+  const pct=(doc.scrollTop/(doc.scrollHeight-doc.clientHeight))*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+});
+
+/* ── Reveal on scroll ────────────────── */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ── Guess buttons ───────────────────── */
+function checkGuess(btn,correct){
+  document.querySelectorAll('.guess-btn').forEach(b=>{
+    b.classList.remove('correct','wrong');
+    b.disabled=false;
+  });
+  const msg=document.getElementById('feedbackMsg');
+  if(correct){
+    btn.classList.add('correct');
+    msg.textContent='✅ Правильно! x = 2 — кажется верным, но подождём доказательства…';
+    msg.className='feedback-msg ok';
+  } else {
+    btn.classList.add('wrong');
+    const hints={
+      '0':'При x=0: 1+1=2, а 5⁰=1. Не равны.',
+      '1':'Подожди — проверь x=1 в уравнении 2¹+3¹=5¹?',
+      '3':'При x=3: 8+27=35, 5³=125. Не подходит.',
+      '-1':'Отрицательный x даёт дроби — сумма будет > 1.'
+    };
+    const v=btn.getAttribute('data-val');
+    msg.textContent='❌ Нет. '+( hints[v]||'Попробуй ещё.');
+    msg.className='feedback-msg bad';
+  }
+}
+
+/* ── Steps ───────────────────────────── */
+function toggleStep(id){
+  const card=document.getElementById(id);
+  card.classList.toggle('open');
+}
+function markDone(id){
+  document.getElementById(id).classList.add('done');
+}
+
+/* ── Slider ──────────────────────────── */
+function updateSlider(x){
+  x=parseFloat(x);
+  const a=Math.pow(2/5,x), b=Math.pow(3/5,x), rhs=1;
+  const sum=a+b;
+  document.getElementById('sliderVal').textContent=x.toFixed(1);
+  document.getElementById('lhsVal').textContent=a.toFixed(4);
+  document.getElementById('midVal').textContent=b.toFixed(4);
+  document.getElementById('sumVal').textContent=sum.toFixed(4);
+  document.getElementById('rhsVal').textContent=rhs.toFixed(2);
+
+  const res=document.getElementById('sliderResult');
+  const diff=Math.abs(sum-1);
+  if(diff<0.001){
+    res.textContent='🎯 ЛЧ = 1 — Корень!';
+    res.className='slider-result equal';
+  } else if(sum>1){
+    res.textContent='ЛЧ > 1 — слишком мало x';
+    res.className='slider-result small';
+  } else {
+    res.textContent='ЛЧ < 1 — слишком много x';
+    res.className='slider-result big';
+  }
+
+  // update range gradient
+  const input=document.getElementById('xSlider');
+  const min=parseFloat(input.min), max=parseFloat(input.max);
+  const pct=((x-min)/(max-min))*100;
+  input.style.background=`linear-gradient(to right, var(--teal) 0%, var(--teal) ${pct}%, #ddd ${pct}%)`;
+}
+updateSlider(0);
+
+/* ── Canvas Graph ────────────────────── */
+(function drawGraph(){
+  const canvas=document.getElementById('graphCanvas');
+  const dpr=window.devicePixelRatio||1;
+  const W=canvas.parentElement.clientWidth-48||740;
+  const H=320;
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  canvas.style.width=W+'px'; canvas.style.height=H+'px';
+  const ctx=canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+
+  const pad={top:30,right:30,bottom:40,left:50};
+  const pw=W-pad.left-pad.right;
+  const ph=H-pad.top-pad.bottom;
+
+  const xMin=-3, xMax=5;
+  const yMin=-0.1, yMax=2.5;
+
+  function toX(x){ return pad.left+(x-xMin)/(xMax-xMin)*pw; }
+  function toY(y){ return pad.top+(yMax-y)/(yMax-yMin)*ph; }
+
+  // Background
+  ctx.fillStyle='#fafafa';
+  ctx.fillRect(0,0,W,H);
+
+  // Grid
+  ctx.strokeStyle='rgba(0,0,0,.07)';
+  ctx.lineWidth=1;
+  for(let gx=Math.ceil(xMin);gx<=xMax;gx++){
+    ctx.beginPath(); ctx.moveTo(toX(gx),pad.top); ctx.lineTo(toX(gx),H-pad.bottom); ctx.stroke();
+    ctx.fillStyle='#999'; ctx.font='11px JetBrains Mono,monospace';
+    ctx.textAlign='center'; ctx.fillText(gx,toX(gx),H-pad.bottom+14);
+  }
+  for(let gy=0;gy<=2;gy+=0.5){
+    ctx.beginPath(); ctx.moveTo(pad.left,toY(gy)); ctx.lineTo(W-pad.right,toY(gy)); ctx.stroke();
+    ctx.fillStyle='#999'; ctx.font='11px JetBrains Mono,monospace';
+    ctx.textAlign='right'; ctx.fillText(gy.toFixed(1),pad.left-6,toY(gy)+4);
+  }
+
+  // Axes
+  ctx.strokeStyle='rgba(0,0,0,.3)';
+  ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(pad.left,toY(0)); ctx.lineTo(W-pad.right,toY(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(toX(0),pad.top); ctx.lineTo(toX(0),H-pad.bottom); ctx.stroke();
+
+  // y=1 line
+  ctx.strokeStyle='#2980b9';
+  ctx.lineWidth=2;
+  ctx.setLineDash([8,4]);
+  ctx.beginPath(); ctx.moveTo(pad.left,toY(1)); ctx.lineTo(W-pad.right,toY(1)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#2980b9'; ctx.font='bold 12px Nunito,sans-serif';
+  ctx.textAlign='left'; ctx.fillText('y = 1',W-pad.right+4,toY(1)+4);
+
+  // f(x) = (2/5)^x + (3/5)^x
+  ctx.strokeStyle='#e74c3c';
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  let first=true;
+  for(let px=0;px<=pw;px++){
+    const x=xMin+(px/pw)*(xMax-xMin);
+    const y=Math.pow(0.4,x)+Math.pow(0.6,x);
+    if(y>yMax+0.5||y<yMin-0.5){ first=true; continue; }
+    if(first){ ctx.moveTo(toX(x),toY(y)); first=false; }
+    else ctx.lineTo(toX(x),toY(y));
+  }
+  ctx.stroke();
+
+  // Intersection point x=1
+  const ix=1, iy=Math.pow(0.4,1)+Math.pow(0.6,1);
+  ctx.beginPath();
+  ctx.arc(toX(ix),toY(iy),7,0,Math.PI*2);
+  ctx.fillStyle='#f39c12'; ctx.fill();
+  ctx.strokeStyle='white'; ctx.lineWidth=2; ctx.stroke();
+
+  ctx.fillStyle='#333'; ctx.font='bold 13px Nunito,sans-serif';
+  ctx.textAlign='left'; ctx.fillText('x = 1',toX(ix)+12,toY(iy)-8);
+
+  // Labels
+  ctx.fillStyle='#e74c3c'; ctx.font='bold 12px Nunito,sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('(2/5)ˣ+(3/5)ˣ',toX(xMin)+4,toY(2.1));
+})();
+</script>
+</body>
+</html>
